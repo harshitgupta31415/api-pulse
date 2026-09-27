@@ -1,0 +1,18 @@
+{
+  "endpoints": [
+    {
+      "name": "GitHub API",
+      "url": "https://api.github.com/zen",
+      "expectedStatus": 200,
+      "timeoutMs": 5000,
+      "maxLatencyMs": 1500
+    },
+    {
+      "name": "Example website",
+      "url": "https://example.com/",
+      "expectedStatus": [200, 304],
+      "timeoutMs": 5000,
+      "maxLatencyMs": 1500
+    }
+  ]
+}
