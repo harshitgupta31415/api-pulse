@@ -1,0 +1,21 @@
+{
+  "name": "api-pulse-cli",
+  "version": "1.0.0",
+  "description": "Check endpoint availability and latency from a small JSON contract.",
+  "type": "module",
+  "bin": {
+    "api-pulse": "./src/cli.js"
+  },
+  "exports": "./src/check.js",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/check.js && node --check src/cli.js",
+    "example": "node src/cli.js --config examples/pulse.config.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["api", "uptime", "latency", "health-check", "cli", "ci"],
+  "author": "Harshit Gupta",
+  "license": "MIT"
+}
