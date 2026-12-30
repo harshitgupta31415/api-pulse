@@ -39,6 +39,13 @@ export async function checkEndpoint(endpoint, options = {}) {
       headers: { "user-agent": "api-pulse/1.0" },
     });
     const latencyMs = Math.max(0, Math.round(now() - started));
+    // Only response headers are needed. Release the unused body without
+    // waiting for cleanup or changing the status/latency result on failure.
+    try {
+      Promise.resolve(response.body?.cancel()).catch(() => {});
+    } catch {
+      // Custom fetch implementations may throw synchronously during cleanup.
+    }
     const expected = normalizedStatuses(endpoint.expectedStatus);
     const accepted = expected ? expected.includes(response.status) : response.status >= 200 && response.status < 400;
     const slow = accepted && endpoint.maxLatencyMs !== undefined && latencyMs > endpoint.maxLatencyMs;

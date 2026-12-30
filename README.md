@@ -38,6 +38,7 @@ An unreachable endpoint or unexpected HTTP status returns exit code `1`. Degrade
 
 - Multiple checks run concurrently while output retains configuration order.
 - Per-endpoint timeout, latency target, method, and accepted statuses are explicit.
+- Latency measures the response through headers; unused response bodies are canceled.
 - Reports never include response bodies, tokens, or headers.
 - JSON output can feed CI artifacts or a lightweight status dashboard.
 - Runtime code uses only APIs included with Node.js 20 and newer.
